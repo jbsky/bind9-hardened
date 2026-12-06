@@ -117,7 +117,17 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add versions.json image.manifest
           git commit -m "chore(deps): bump ${MSG}"
-          git push
+          # Les autres veilles ecrivent aussi sur main : une course est normale.
+          pousse=false
+          for essai in 1 2 3; do
+            if git push; then pousse=true; break; fi
+            echo "push refuse (essai ${essai}) -- rebase sur l'origine"
+            git pull --rebase --autostash
+          done
+          if [ "$pousse" != true ]; then
+            echo "::error::push impossible apres 3 essais"
+            exit 1
+          fi
 
       - name: Trigger build-push
         if: steps.check.outputs.updated == 'true' || steps.openssl.outputs.updated == 'true'
