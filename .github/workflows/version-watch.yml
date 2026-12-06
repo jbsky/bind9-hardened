@@ -127,3 +127,13 @@ jobs:
           # A push made with GITHUB_TOKEN does not trigger `on: push` workflows
           # (anti-recursion protection). Explicitly dispatch build-push instead.
           gh workflow run build-push.yml --ref main
+
+  # Une veille planifiee en echec ouvre une issue, fermee au retour au vert.
+  notify:
+    needs: [check]
+    if: always() && github.ref == 'refs/heads/main'
+    uses: jbsky/hardened-ci/.github/workflows/watch-notify.yml@71d5eb7d2ee16e5d1fe8de6bb2ceb07d8ba086c2 # v1.7.1
+    permissions:
+      issues: write
+    with:
+      result: ${{ contains(needs.*.result, 'failure') && 'failure' || contains(needs.*.result, 'cancelled') && 'cancelled' || 'success' }}
