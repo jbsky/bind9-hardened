@@ -9,8 +9,8 @@
 # les build-args par jbsky/hardened-ci/versions, et le job lint refuse toute
 # valeur par defaut (scripts/versions-build-args.py --check). Un build nu
 # echoue aux gardes du stage builder. Pas d'ARG ALPINE_VERSION ni GO_VERSION :
-# les FROM epinglent tag ET digest en litteral (le tag alpine est compare a
-# .alpine) ; GO_VERSION n'etait lu nulle part.
+# les FROM epinglent tag ET digest en litteral ; GO_VERSION n'etait lu nulle
+# part.
 # jemalloc est compile depuis les sources, pas installe via apk : voir la note
 # devant sa compilation dans le stage builder.
 # Bibliotheques runtime compilees depuis les sources. Chacune est verifiee par
