@@ -32,7 +32,7 @@ ARG OPENSSL_FPR=B146647E45A7B33947AB226B2A2C87D161692D40
 # ============================================================================
 # Stage 1: builder -- compile BIND from ISC source with hardening flags
 # ============================================================================
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS builder
+FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS builder
 
 ARG BIND_VERSION
 # Gardes : un build-arg manquant echoue ici, avant toute compilation, au lieu
@@ -460,7 +460,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -ldflags='-s -w
 # ============================================================================
 # Stage 3: prep -- assemble complete runtime filesystem
 # ============================================================================
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS prep
+FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS prep
 
 ARG BIND_VERSION
 
