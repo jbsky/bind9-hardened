@@ -32,7 +32,7 @@ ARG OPENSSL_FPR=B146647E45A7B33947AB226B2A2C87D161692D40
 # ============================================================================
 # Stage 1: builder -- compile BIND from ISC source with hardening flags
 # ============================================================================
-FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS builder
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS builder
 
 ARG BIND_VERSION
 # Gardes : un build-arg manquant echoue ici, avant toute compilation, au lieu
@@ -448,7 +448,7 @@ RUN rm -f \
 # ============================================================================
 # Stage 2: Go builder -- init binary (healthcheck + entrypoint + setup-dirs)
 # ============================================================================
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS gobuilder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:5f45016684b61f62471a0fb44e9f5db16a4583df2cd2897c8e601123415c124d AS gobuilder
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -460,7 +460,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -ldflags='-s -w
 # ============================================================================
 # Stage 3: prep -- assemble complete runtime filesystem
 # ============================================================================
-FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS prep
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS prep
 
 ARG BIND_VERSION
 
